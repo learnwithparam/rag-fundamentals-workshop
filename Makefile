@@ -45,6 +45,8 @@ setup: ## Initial setup (create .env, install uv, create venv)
 	@# 3. Create venv and sync
 	@echo "$(BLUE)Setting up virtual environment...$(NC)"
 	@$(UV) sync
+	@echo "$(BLUE)Installing pip in venv for notebook compatibility...$(NC)"
+	@$(UV) pip install pip
 	@echo "$(GREEN)✓ Environment ready$(NC)"
 
 install: ## Install dependencies
