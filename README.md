@@ -1,8 +1,12 @@
 # 🥗 RAG Fundamentals Workshop
 
+![AI Bootcamp Open Graph preview](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
+
 Welcome to the **RAG Fundamentals Workshop** by [learnwithparam.com](https://learnwithparam.com)! 
 
 This hands-on workshop teaches you the core concepts of Retrieval-Augmented Generation (RAG) through a series of progressive, scenario-based notebooks. We'll be building an AI-powered assistant for **"Green Bites"**, a fictional 100% plant-based restaurant.
+
+> Regional pricing is available for eligible learners, with discounts of up to 60% in supported regions. Start here: https://www.learnwithparam.com/ai-bootcamp
 
 ## 🎯 What You'll Learn
 
