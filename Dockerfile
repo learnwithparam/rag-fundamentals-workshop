@@ -1,48 +1,17 @@
 FROM python:3.11-slim
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /uvx /bin/
 
-# Set working directory
+# The packages live outside /workspace, so the folder mounted there cannot hide them.
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1
+
 WORKDIR /workspace
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    git \
-    curl \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Node.js (needed for MCP servers)
-RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
-    && apt-get install -y nodejs \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy project definition
 COPY pyproject.toml uv.lock ./
+RUN uv sync --locked
 
-# Install Python dependencies
-# --frozen: ensure lockfile is up to date
-# --no-dev: typically for production, but workshops might need dev tools? 
-# The requirements.txt didn't seem to separate dev dependencies, so I will just use `uv sync`.
-# Although `uv add` puts things in `dependencies` by default.
-RUN uv sync --frozen
-
-# Expose JupyterLab port
-EXPOSE 8888
-
-# Set environment variables
-ENV JUPYTER_ENABLE_LAB=yes
-ENV PYTHONUNBUFFERED=1
-# Add venv to PATH
-ENV PATH="/workspace/.venv/bin:$PATH"
-
-# Create a non-root user
-RUN useradd -m -s /bin/bash jupyter
-# Ensure venv is accessible or owned by user?
-# uv creates .venv in WORKDIR. We need to make sure jupyter user can access it.
-# Simplest is to change ownership.
-RUN chown -R jupyter:jupyter /workspace
-
+RUN useradd -m -s /bin/bash jupyter && chown -R jupyter:jupyter /workspace /opt/venv
 USER jupyter
 
-# Start JupyterLab
-CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
+EXPOSE 8888
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser"]

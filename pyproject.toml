@@ -1,26 +1,31 @@
 [project]
 name = "rag-fundamentals-workshop"
 version = "0.1.0"
-description = "RAG Fundamentals Workshop by learnwithparam.com"
+description = "Build a first search-and-answer system with retrieval-augmented generation"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "colorama>=0.4.6",
-    "ipywidgets>=8.0.0",
-    "jupyter>=1.0.0",
-    "jupyterlab>=4.0.0",
-    "litellm>=1.80.10",
-    "llama-index>=0.12.0",
-    "llama-index-llms-litellm>=0.3.0",
-    "llama-index-embeddings-litellm>=0.3.0",
-    "llama-index-vector-stores-qdrant>=0.4.0",
-    "qdrant-client>=1.12.1",
-    "ddgs>=6.1.0",
-    "nest-asyncio>=1.5.0",
-    "pillow>=10.0.0",
-    "pydantic>=2.0.0",
-    "python-dotenv>=1.0.0",
-    "requests>=2.31.0",
-    "pandas>=2.0.0",
-    "matplotlib>=3.7.0",
+    "litellm>=1.111.1",
+    "python-dotenv>=1.2.4",
+    "pydantic>=2.14.4",
+    "numpy>=2.4.6",
+    "qdrant-client>=1.20.0",
+    "llama-index-core>=0.14.26",
+    "llama-index-llms-litellm>=0.8.0",
+    "llama-index-embeddings-litellm>=0.6.0",
+    "llama-index-vector-stores-qdrant>=0.11.0",
+    "ddgs>=9.16.1",
+    "jupyterlab>=4.6.6",
 ]
+
+[dependency-groups]
+dev = [
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
+    "ipykernel>=7.4.0",
+]
+
+[tool.uv]
+package = false
+# NLTK, which LlamaIndex uses, refuses to read a file that has two links. uv links files on Linux, so copy them.
+link-mode = "copy"

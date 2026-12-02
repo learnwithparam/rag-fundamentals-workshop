@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>A question goes in, facts are found, Claude answers, and code checks the answer</title>
+  <rect width="760" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <g stroke="#4a5568" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="130" y1="70" x2="168" y2="70"/>
+    <line x1="290" y1="70" x2="328" y2="70"/>
+    <line x1="450" y1="70" x2="488" y2="70"/>
+    <line x1="610" y1="70" x2="648" y2="70"/>
+    <line x1="550" y1="100" x2="550" y2="148"/>
+    <path d="M390 185 L390 110"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="10" y="40" width="120" height="60" rx="10" fill="#fef3c7" stroke="#b45309"/>
+    <rect x="170" y="40" width="120" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+    <rect x="330" y="40" width="120" height="60" rx="10" fill="#dcfce7" stroke="#15803d"/>
+    <rect x="490" y="40" width="120" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect x="650" y="40" width="100" height="60" rx="10" fill="#fef3c7" stroke="#b45309"/>
+    <rect x="320" y="185" width="140" height="50" rx="10" fill="#f1f5f9" stroke="#475569"/>
+    <rect x="480" y="150" width="140" height="50" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+  </g>
+  <g fill="#111827" text-anchor="middle">
+    <text x="70" y="66" font-weight="bold">Question</text>
+    <text x="70" y="86">"Cold burger?"</text>
+    <text x="230" y="66" font-weight="bold">Embed</text>
+    <text x="230" y="86">text to numbers</text>
+    <text x="390" y="66" font-weight="bold">Qdrant</text>
+    <text x="390" y="86">find close facts</text>
+    <text x="550" y="66" font-weight="bold">Claude</text>
+    <text x="550" y="86">answer from facts</text>
+    <text x="700" y="66" font-weight="bold">Answer</text>
+    <text x="700" y="86">with sources</text>
+    <text x="390" y="207" font-weight="bold">Your facts</text>
+    <text x="390" y="225">chunked, embedded</text>
+    <text x="550" y="172" font-weight="bold">Check</text>
+    <text x="550" y="190">cites a fact found?</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "03-chunking-strategies",
+  "ok": true,
+  "date": "2026-12-03",
+  "models": [
+    "openrouter/openai/text-embedding-3-small"
+  ],
+  "calls": 2,
+  "cost_usd": 1.7e-05,
+  "error": ""
+}
