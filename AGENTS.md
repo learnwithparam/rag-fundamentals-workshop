@@ -1,32 +1,27 @@
 # RAG Fundamentals Workshop
 
-Workshop on retrieval-augmented generation.
+Teaching material for a first RAG system, not a product. A learner must be able to clone it and run it.
 
-**This is teaching material, not a product.** The bar is that a learner can clone it and run it.
-Optimise for a working first command and a clear error when something is missing, not for architecture.
-
-## Running it
-
+## Commands
 ```bash
-make help
-make setup
-make install
-make dev
-make run
+make setup     # make .env, install packages with uv
+make up-infra  # start Qdrant in Docker
+make run       # JupyterLab on port 8888
+make check     # offline gate: must print "check: 0 problems"
+make test      # offline tests: every notebook runs with fake models
+make verify    # paid run of every notebook on real models
 ```
 
-All targets: `help`, `setup`, `install`, `dev`, `run`, `build`, `up`, `up-infra`, `down`, `logs`, `shell`, `restart`, `validate`, `test` ....
-
-Python project (`pyproject.toml`). Use the repo's own virtualenv; never install into the system
-interpreter.
+## Layout
+- `00-...05-*.ipynb`: the lessons, in order. Keep outputs cleared.
+- `llm.py`: the only file that names or calls a model. Copied from `curriculum/workshop-kit`. Do not edit it here.
+- `scripts/check.py`, `scripts/verify.py`, `.github/workflows/check.yml`: also from the kit. Do not edit.
+- `tests/fakes.py`: fake models under `llm.py`, for offline tests.
 
 ## Rules
-
-- **Never break the first-run path.** A learner hitting an error in step one abandons the workshop.
-  If you change setup, run it from a clean clone before calling it done.
-- **Explanations belong in the README and in notebook prose**, not in long code comments. The code is
-  the lesson; it should read as the clearest version of the idea.
-- **No em dashes** in prose, per the house rules in
-  `/Users/param/.claude/skills/lwp-shared/house-rules.md`.
-- **Pin what you can.** A workshop that worked last term and breaks this term because an upstream
-  package moved is the most common failure here.
+- Never break the first run. If you change setup, run it from a clean clone.
+- `import llm` comes before any LlamaIndex import.
+- Do not send `temperature`. Use `schema=` for a fixed shape.
+- Plain English, grade 6, no em dashes. Explain in the notebooks and the README, not in code comments.
+- Pin what you can. Floors in `pyproject.toml` match `uv.lock`.
+- `env.example` lists every variable the code reads.

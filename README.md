@@ -1,83 +1,139 @@
-# 🥗 RAG Fundamentals Workshop
+# RAG Fundamentals Workshop
 
-![AI Bootcamp Open Graph preview](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
+## Objective
+By the end, you have a small helper for a made-up restaurant, Green Bites. It finds the right facts for a question and answers from them. It shows which facts it used. Code checks each answer, and the helper says "I don't know." when the facts do not cover the question.
 
-Welcome to the **RAG Fundamentals Workshop** by [learnwithparam.com](https://learnwithparam.com)! 
+You build it in six short notebooks, one idea at a time.
 
-This hands-on workshop teaches you the core concepts of Retrieval-Augmented Generation (RAG) through a series of progressive, scenario-based notebooks. We'll be building an AI-powered assistant for **"Green Bites"**, a fictional 100% plant-based restaurant.
+## Who it is for
+- Engineers who are new to language models.
+- People who want to build a first search-and-answer system in one sitting.
+- You know some Python and can run a command in a terminal.
 
-> Regional pricing is available for eligible learners, with discounts of up to 60% in supported regions. Start here: https://www.learnwithparam.com/ai-bootcamp
+Not for you if you want a hosted app, or a deep dive into how to tune search in production. This is a set of notebooks you run on your own computer.
 
-## 🎯 What You'll Learn
+## Before you start
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), the Python package tool. It installs Python 3.11 for you if you need it.
+- [Docker](https://docs.docker.com/get-docker/), to run Qdrant. Qdrant is the database that stores our facts.
+- An Anthropic key, `ANTHROPIC_API_KEY`. Notebooks 04 and 05 use Claude to write answers.
+- An OpenRouter key, `OPENROUTER_API_KEY`. From notebook 01 on, we turn text into numbers, called embeddings. Claude has no embedding model, so they come from OpenRouter.
 
-- **Embeddings**: How AI represents meaning in numbers.
-- **Vector Stores**: Storing and retrieving knowledge with Qdrant.
-- **Chunking**: Strategies for splitting long documents for better accuracy.
-- **RAG Pipelines**: Building end-to-end question-answering systems.
-- **Agentic RAG**: Using tools and web search (ddgs) for intelligent responses.
+Notebook 00 needs no key. Each other notebook prints its own call count and cost at the end.
 
----
+## Run it
+1. Get the code and install the packages.
 
-## 📚 Workshop Structure
+```bash
+git clone https://github.com/learnwithparam/rag-fundamentals-workshop.git
+cd rag-fundamentals-workshop
+make setup
+```
 
-0.  **[00-introduction.ipynb](00-introduction.ipynb)**: Understand the limitations of LLMs and why Retrieval-Augmented Generation (RAG) is the industry-standard solution.
-1.  **[01-embeddings.ipynb](01-embeddings.ipynb)**: Learn how AI "understands" text by converting the Green Bites menu into vectors.
-2.  **[02-vector-stores.ipynb](02-vector-stores.ipynb)**: Build a searchable knowledge base using Qdrant for restaurant policies.
-3.  **[03-chunking-strategies.ipynb](03-chunking-strategies.ipynb)**: Compare recursive and semantic splitting on long recipe documents.
-4.  **[04-rag-pipeline.ipynb](04-rag-pipeline.ipynb)**: Assemble the full RAG pipeline to power the "Green Bites Assistant".
-5.  **[05-agentic-rag-and-tools.ipynb](05-agentic-rag-and-tools.ipynb)**: Give your assistant superpowers with intelligent routing and web search.
+Expect: `Made .env. Paste ANTHROPIC_API_KEY and OPENROUTER_API_KEY into it.`, then uv lists the packages it installed.
 
----
+2. Open `.env` and paste your two keys after `ANTHROPIC_API_KEY=` and `OPENROUTER_API_KEY=`. Leave `QDRANT_URL` as it is.
 
-## 🛠️ Technology Stack
+Expect: two filled lines. Git never sees this file. It is in `.gitignore`.
 
-- **LLM Abstraction**: [LiteLLM](https://docs.litellm.ai/) (Supports Gemini, OpenAI, etc.)
-- **RAG Framework**: [LlamaIndex](https://www.llamaindex.ai/)
-- **Vector Database**: [Qdrant](https://qdrant.tech/)
-- **Search Tool**: [ddgs](https://pypi.org/project/ddgs/) (Free & Open Source)
-- **Environment**: UV, JupyterLab, Docker
+3. Run the offline checks. They use fake models, so they cost nothing.
 
----
+```bash
+make check
+make test
+```
 
-## 🚀 Getting Started
+Expect: `check: 0 problems`, then `Ran 5 tests` and `OK`.
 
-### Prerequisites
+4. Start Qdrant.
 
-- [Docker](https://www.docker.com/) (to run Qdrant)
-- [UV](https://github.com/astral-sh/uv) (for lightning-fast Python setup)
-- An AI API Key (Gemini is recommended for its free tier)
+```bash
+make up-infra
+curl http://localhost:6333
+```
 
-### Setup
+Expect: Docker starts a container named `rag-fundamentals-workshop-qdrant`. The `curl` line prints a short JSON reply that names qdrant and its version.
 
-1. **Initialize Environment**:
-   ```bash
-   make setup
-   ```
+5. Open JupyterLab.
 
-2. **Configure API Keys**:
-   Edit the `.env` file and add your `GOOGLE_API_KEY` (or `OPENAI_API_KEY`).
+```bash
+make run
+```
 
-3. **Start the Workshop**:
-   ```bash
-   make dev
-   ```
-   *This will start Qdrant and launch JupyterLab at http://localhost:8888.*
+Expect: JupyterLab opens at http://localhost:8888. You see the six notebooks on the left.
 
----
+6. Open `00-introduction.ipynb`, then run each notebook in order, top to bottom.
 
-## 📖 How to Use This Workshop
+Expect: the last cell of each notebook prints how many model calls it made and about what they cost.
 
-Each notebook follows a **Scenario → Problem → Solution** structure:
-- **Scenario**: A real-world business need for Green Bites.
-- **The Problem**: Why a simple LLM prompt isn't enough.
-- **The Solution**: Implementing a specific RAG concept to solve it.
-- **Discussion Questions**: Deepen your understanding.
-- **Challenge Tasks**: Practice what you've learned.
+7. Stop Qdrant when you are done.
 
----
+```bash
+make down
+```
 
-## 🎓 About This Workshop
+Expect: Docker stops and removes the container.
 
-Created with ❤️ by [learnwithparam.com](https://learnwithparam.com). 
+To run JupyterLab in Docker too, use `make up` in place of steps 4 and 5. Then run `make logs` to find the JupyterLab link with its token.
 
-**Happy Coding!** 🚀
+Expect: two containers, `rag-fundamentals-workshop-jupyter` and `rag-fundamentals-workshop-qdrant`.
+
+## The picture
+![A question is embedded, Qdrant finds close facts, Claude answers from them, and code checks the answer.](docs/images/rag-flow.svg)
+
+Read the picture from left to right. The question is turned into numbers. Qdrant finds the facts with the closest numbers. Claude answers from those facts. Then code checks that the answer cites a fact we found.
+
+```mermaid
+flowchart LR
+  Question[Customer question] --> Embed[llm.embed]
+  Facts[Green Bites facts] --> Chunk[Chunks]
+  Chunk --> Embed2[llm.embed]
+  Embed2 --> Qdrant[(Qdrant)]
+  Embed --> Qdrant
+  Qdrant --> Top[Closest facts]
+  Top --> Claude[Claude through llm.py]
+  Claude --> Check{Cites a fact we found?}
+  Check -- yes --> Answer[Answer with sources]
+  Check -- no --> Unknown[I don't know.]
+```
+
+Every model call goes through one file, `llm.py`. It names the models, reads your keys and counts what each call costs.
+
+## Lessons
+| Notebook | Title | What you do |
+| --- | --- | --- |
+| [00-introduction.ipynb](00-introduction.ipynb) | Why RAG? | See why a model alone gives wrong answers about your business. |
+| [01-embeddings.ipynb](01-embeddings.ipynb) | Embeddings: meaning as numbers | Turn menu items into numbers and search them by meaning. |
+| [02-vector-stores.ipynb](02-vector-stores.ipynb) | Vector stores: a memory you can search | Store policies in Qdrant, search them, and filter by type. |
+| [03-chunking-strategies.ipynb](03-chunking-strategies.ipynb) | Chunking: cutting long files into pieces | Cut a kitchen manual by size and by meaning, and compare. |
+| [04-rag-pipeline.ipynb](04-rag-pipeline.ipynb) | RAG pipeline: putting it all together | Build the helper, show its sources and check that each answer cites a fact. |
+| [05-agentic-rag-and-tools.ipynb](05-agentic-rag-and-tools.ipynb) | Agentic RAG: letting the model pick a tool | Give an agent our facts and a web search. Rewrite a search once when it finds nothing. |
+
+### Folder structure
+```text
+00-05 *.ipynb      the lessons, in order
+llm.py             the only file that calls a model
+env.example        the settings to copy into .env
+docker-compose.yml Qdrant, and JupyterLab if you want it in Docker
+tests/             offline tests with fake models
+scripts/           check.py checks the writing. verify.py runs the notebooks on real models
+docs/images/       the picture above
+```
+
+## Switch provider
+All model names live in `llm.py`. To use other models, set these in `.env`. You do not need to change any code.
+
+```bash
+LITELLM_MODEL=openrouter/nvidia/nemotron-3.5-lightning
+LITELLM_EMBEDDING_MODEL=openrouter/openai/text-embedding-3-large
+```
+
+`LITELLM_MODEL` writes the answers and runs the agent. The default is `anthropic/claude-haiku-5-5`. `LITELLM_EMBEDDING_MODEL` makes the embeddings. The default is `openrouter/openai/text-embedding-3-small`, which gives 1,536 numbers for each text.
+
+Each provider needs its own key in `.env`. For example, `GEMINI_API_KEY` for `gemini/...` models. The commented lines in `env.example` show more.
+
+If you change the embedding model, the number of numbers can change too. Notebook 02 measures the size before it makes its collection. Notebook 04 deletes its old collection first. So both keep working.
+
+## Where to go next
+- Take the free course that goes with this workshop: [RAG Fundamentals on learnwithparam.com](https://www.learnwithparam.com/classic/rag-fundamentals).
+- Try the tasks and questions at the end of each notebook.
+- Add your own facts to notebook 04, then ask questions they do not cover. Watch the check say "I don't know."
