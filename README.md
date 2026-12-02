@@ -98,6 +98,10 @@ flowchart LR
 
 Every model call goes through one file, `llm.py`. It names the models, reads your keys and counts what each call costs.
 
+A real run: the agent looks up the fact, then searches the web.
+
+![A real run: the agent looks up the fact, then searches the web](docs/images/two-step-agent.png)
+
 ## Lessons
 | Notebook | Title | What you do |
 | --- | --- | --- |

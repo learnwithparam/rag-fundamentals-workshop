@@ -1,0 +1,12 @@
+{
+  "name": "04-rag-pipeline",
+  "ok": true,
+  "date": "2026-12-03",
+  "models": [
+    "anthropic/claude-haiku-5-5",
+    "openrouter/openai/text-embedding-3-small"
+  ],
+  "calls": 9,
+  "cost_usd": 0.000128,
+  "error": ""
+}

@@ -1,0 +1,11 @@
+{
+  "name": "02-vector-stores",
+  "ok": true,
+  "date": "2026-12-03",
+  "models": [
+    "openrouter/openai/text-embedding-3-small"
+  ],
+  "calls": 6,
+  "cost_usd": 2e-06,
+  "error": ""
+}

@@ -13,13 +13,14 @@ make verify    # paid run of every notebook on real models
 ```
 
 ## Layout
-- `00-...05-*.ipynb`: the lessons, in order. Keep outputs cleared.
+- `00-...05-*.ipynb`: the lessons, in order.
 - `llm.py`: the only file that names or calls a model. Copied from `curriculum/workshop-kit`. Do not edit it here.
 - `scripts/check.py`, `scripts/verify.py`, `.github/workflows/check.yml`: also from the kit. Do not edit.
 - `tests/fakes.py`: fake models under `llm.py`, for offline tests.
 
 ## Rules
 - Never break the first run. If you change setup, run it from a clean clone.
+- Notebook outputs in git come only from `make verify`. Clear the outputs of any cell you run by hand.
 - `import llm` comes before any LlamaIndex import.
 - Do not send `temperature`. Use `schema=` for a fixed shape.
 - Plain English, grade 6, no em dashes. Explain in the notebooks and the README, not in code comments.
